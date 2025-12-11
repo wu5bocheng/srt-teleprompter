@@ -1,0 +1,426 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --bg-upload: white;
+    --text-upload: #666;
+    --border-upload: #667eea;
+    --bg-upload-hover: #667eea;
+    --text-upload-hover: white;
+    --bg-teleprompter: #000;
+    --text-teleprompter: #fff;
+    --bg-controls: rgba(0, 0, 0, 0.8);
+    --border-controls: rgba(255, 255, 255, 0.1);
+    --bg-btn: rgba(255, 255, 255, 0.1);
+    --text-btn: white;
+    --bg-progress: rgba(255, 255, 255, 0.1);
+    --fill-progress: linear-gradient(90deg, #667eea, #764ba2);
+    --active-text: #ffff00;
+    --active-shadow: rgba(255, 255, 0, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        --bg-upload: #2a2a3e;
+        --text-upload: #ccc;
+        --border-upload: #667eea;
+        --bg-upload-hover: #667eea;
+        --text-upload-hover: white;
+    }
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: var(--bg-primary);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+    transition: background 0.3s ease;
+}
+
+.container {
+    width: 100%;
+    max-width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* File Upload Section */
+.file-section {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-area {
+    text-align: center;
+    background: var(--bg-upload);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 100%;
+    transition: background 0.3s ease;
+}
+
+.upload-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    border: 3px dashed var(--border-upload);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--border-upload);
+    background: #f8f9ff;
+}
+
+.upload-button:hover {
+    background: var(--bg-upload-hover);
+    color: var(--text-upload-hover);
+    transform: scale(1.02);
+}
+
+.upload-button:active {
+    transform: scale(0.98);
+}
+
+.upload-button svg {
+    margin-bottom: 15px;
+}
+
+.upload-button span {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.file-info {
+    margin-top: 20px;
+    color: var(--text-upload);
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+/* Teleprompter Section */
+.teleprompter-section {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-teleprompter);
+    color: var(--text-teleprompter);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.teleprompter-section.light-mode {
+    --bg-teleprompter: #ffffff;
+    --text-teleprompter: #000000;
+    --bg-controls: rgba(255, 255, 255, 0.9);
+    --border-controls: rgba(0, 0, 0, 0.1);
+    --bg-btn: rgba(0, 0, 0, 0.1);
+    --text-btn: #000000;
+    --bg-progress: rgba(0, 0, 0, 0.1);
+    --fill-progress: linear-gradient(90deg, #667eea, #764ba2);
+    --active-text: #0066ff;
+    --active-shadow: rgba(0, 102, 255, 0.3);
+}
+
+.teleprompter-section.hidden {
+    display: none;
+}
+
+.controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: var(--bg-controls);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-controls);
+    flex-shrink: 0;
+    gap: 10px;
+    flex-wrap: wrap;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.control-btn {
+    background: var(--bg-btn);
+    border: none;
+    color: var(--text-btn);
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.control-btn:active {
+    background: var(--bg-btn);
+    opacity: 0.7;
+    transform: scale(0.95);
+}
+
+.speed-control,
+.font-size-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.speed-control label,
+.font-size-control label {
+    font-size: 14px;
+    color: var(--text-btn);
+    opacity: 0.8;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.speed-control input[type="range"],
+.font-size-control input[type="range"] {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--bg-progress);
+    outline: none;
+    -webkit-appearance: none;
+    transition: background 0.3s ease;
+}
+
+.speed-control input[type="range"]::-webkit-slider-thumb,
+.font-size-control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--text-btn);
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.speed-control input[type="range"]::-moz-range-thumb,
+.font-size-control input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--text-btn);
+    cursor: pointer;
+    border: none;
+    transition: background 0.3s ease;
+}
+
+#speedValue,
+#fontSizeValue {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-btn);
+    min-width: 40px;
+    text-align: right;
+    transition: color 0.3s ease;
+}
+
+.teleprompter-display {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+.subtitle-text {
+    max-width: 90%;
+    text-align: center;
+    font-size: 32px;
+    line-height: 1.6;
+    font-weight: 500;
+    color: var(--text-teleprompter);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.3s ease, font-size 0.3s ease, color 0.3s ease;
+}
+
+.teleprompter-section.light-mode .subtitle-text {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle-text .subtitle-line {
+    display: block;
+    margin: 20px 0;
+    opacity: 0.3;
+    transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 8px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.subtitle-text .subtitle-line:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.teleprompter-section.light-mode .subtitle-text .subtitle-line:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.subtitle-text .subtitle-line.active {
+    opacity: 1;
+    transform: scale(1.05);
+    font-weight: 700;
+    color: var(--active-text);
+    text-shadow: 0 0 20px var(--active-shadow);
+}
+
+.subtitle-text .subtitle-line.passed {
+    opacity: 0.5;
+}
+
+.progress-bar {
+    height: 4px;
+    background: var(--bg-progress);
+    flex-shrink: 0;
+    position: relative;
+    transition: background 0.3s ease;
+    cursor: pointer;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--fill-progress);
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+    .upload-area {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+
+    .controls-bar {
+        padding: 12px 15px;
+        gap: 8px;
+    }
+
+    .control-btn {
+        padding: 10px;
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .speed-control,
+    .font-size-control {
+        min-width: 100px;
+        flex: 0 1 auto;
+    }
+
+    .speed-control label,
+    .font-size-control label {
+        font-size: 11px;
+    }
+
+    #speedValue,
+    #fontSizeValue {
+        font-size: 11px;
+        min-width: 30px;
+    }
+
+    .teleprompter-display {
+        padding: 30px 15px;
+    }
+
+    .subtitle-text {
+        max-width: 95%;
+    }
+}
+
+/* Landscape mode for mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    .subtitle-text {
+        font-size: clamp(20px, 4vw, 36px);
+    }
+}
+
+/* Prevent text selection during playback */
+.teleprompter-section.playing {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* Fullscreen mode */
+.teleprompter-section.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+}
+
+.teleprompter-section.fullscreen .controls-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.teleprompter-section.fullscreen .controls-bar:hover,
+.teleprompter-section.fullscreen .controls-bar.show-controls {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.teleprompter-section.fullscreen .progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.teleprompter-section.fullscreen .progress-bar:hover {
+    opacity: 1;
+}
+
+/* Fullscreen button always visible in fullscreen */
+.teleprompter-section.fullscreen #fullscreenBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    opacity: 0.7;
+    pointer-events: all;
+}
+
+.teleprompter-section.fullscreen #fullscreenBtn:hover {
+    opacity: 1;
+}
